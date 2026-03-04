@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sneaker Product Listing</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f8f9fa; }
+    .container { max-width: 600px; margin: 0 auto; text-align: center; padding: 40px 20px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h1 { color: #333; margin-bottom: 30px; }
+    .product-img { width: 300px; height: 300px; object-fit: cover; border: 1px solid #ddd; border-radius: 12px; margin-bottom: 20px; }
+    .price { font-size: 28px; font-weight: bold; color: #007bff; margin: 20px 0; }
+    .colors-label { font-size: 16px; color: #666; margin-bottom: 15px; }
+    .swatches { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+    .swatch { width: 45px; height: 45px; border-radius: 50%; cursor: pointer; border: 3px solid #eee; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.active { border-color: #007bff; box-shadow: 0 4px 16px rgba(0,123,255,0.4); }
+    .swatch.red { background: #ff4757; } .swatch.blue { background: #3742fa; }
+    /* Add 7 more: .swatch.green { background: #2ed573; } etc. */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sneaker Product Listing</h1>
+    <img id="product-img" class="product-img" src="https://e7.pngegg.com/pngimages/382/622/png-clipart-sneakers-skate-shoe-nike-one-nike-shoe-purple-fashion.png" alt="Nike Sneaker"> <!-- Your Nike image URLs -->
+    <div class="price" id="price">₹1,599</div>
+    <div class="colors-label">Available colors:</div>
+    <div class="swatches">
+      <div class="swatch red" data-color="red" data-price="1599" title="Red"></div>
+      <div class="swatch blue" data-color="blue" data-price="1699" title="Blue"></div>
+      <!-- Add 7 more swatches here -->
+    </div>
+  </div>
+
+  <script>
+    const swatches = document.querySelectorAll('.swatch');
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        swatches.forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+        document.getElementById('product-img').src = `shoe-${swatch.dataset.color}.jpg`;
+        document.getElementById('price').textContent = `₹${swatch.dataset.price}`;
+      });
+    });
+  </script>
+</body>
+</html>
